@@ -150,7 +150,8 @@ app.use("/api/stripe/webhook", stripeWebhookRoutes);
 const allowedOrigins = [
   "http://localhost:3000",
   "https://solo-terrenos-web-proyect.vercel.app",
-];
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
 app.use(
   cors({
